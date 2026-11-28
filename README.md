@@ -1,0 +1,10 @@
+## Reparto de Tareas y Planificación (Entrega: 11 de diciembre)
+
+Para trabajar de forma equitativa (50% / 50%) y secuencial sin bloquearnos ni generar conflictos en GitHub, el desarrollo se divide en **dos fases consecutivas**:
+
+| Fase | Responsable | Tareas Técnicas en Ada | Plazo |
+| :--- | :--- | :--- | :--- |
+| **Fase 1: Base, Recursos Compartidos y Entorno** | **Integrante 1** *(Creador del repo)* | • Crear repositorio en GitHub y estructura base (`.adb` / `.ads`).<br>• Implementar objetos protegidos / mecanismos de sincronización (siguiendo el esquema `SensorLectorP` y `ActuadorEscritorP`) para gestionar de forma segura las temperaturas (inicio: `1450º`) y el estado de las compuertas de los 3 reactores.<br>• Implementar la **tarea generadora de calor** (cada `2s` selecciona un reactor aleatorio entre `1..3` usando `Ada.Numerics.Discrete_Random` y suma `150º`).<br>• Subir la base compilando a `main` para habilitar la Fase 2. | **28 nov – 4 dic** |
+| **Fase 2: Lógica de Reactores, Coordinación y Cierre** | **Integrante 2** | • Clonar/actualizar `main` con la infraestructura de la Fase 1 ya operativa.<br>• Implementar las **tareas de control de cada reactor** (muestreo periódico cada `2s` con retardo de lectura $\le 0.1\text{s}$; apertura de compuerta si $T \ge 1500º$ con retardo $\le 0.1\text{s}$; reducción de `50º/s` solo tras cumplirse el segundo completo; mantener abierta hasta bajar de `1500º`; alerta crítica si $T > 1750º$).<br>• Implementar las **3 tareas coordinadoras** (una por reactor) que reciben el aviso de actividad tras cada muestreo y emiten alerta si transcurren más de `3s` sin respuesta.<br>• Realizar pruebas finales de concurrencia, comentar el código y preparar el paquete de entrega. | **5 dic – 10 dic** |
+
+* **11 de diciembre:** Revisión conjunta de la ejecución final y subida de la práctica.
