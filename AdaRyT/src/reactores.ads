@@ -1,3 +1,6 @@
+with Ada.Real_Time;
+use Ada.Real_Time;
+
 package Reactores is
 
    subtype Reactor_Id is Integer range 1..3;
@@ -11,10 +14,13 @@ package Reactores is
    private
       Temperatura : Integer := 1450;
       Compuerta   : Boolean := False;
+      
    end Reactor;
+
 
    type Reactores_Array is array (Reactor_Id) of Reactor;
 
    Central : Reactores_Array;
+   Instante_Inicio: Time := Clock;
 
 end Reactores;
